@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProdukController;
@@ -66,3 +67,6 @@ Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])->name('mahasisw
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'show'])->name('mahasiswa.show');
 
 Route::get('/products', [ProductController::class, 'index']);
+
+Route::get('/jurusan', [JurusanController::class, 'index']);
+Route::get('/jurusan/{id}', [JurusanController::class, 'show']);

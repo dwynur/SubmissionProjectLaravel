@@ -7,6 +7,19 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
+use App\Http\Controllers\BarangController;
+
+Route::get('/barang', [BarangController::class, 'index']);
+Route::get('/barang/create', [BarangController::class, 'create']);
+Route::post('/barang', [BarangController::class, 'store']);
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -79,3 +92,4 @@ Route::get('/matakuliah', [MataKuliahController::class, 'index'])->name('matakul
 Route::get('/matakuliah/create', [MataKuliahController::class, 'create'])->name('matakuliah.create');
 Route::post('/matakuliah', [MataKuliahController::class, 'store'])->name('matakuliah.store');
 Route::get('/matakuliah/{id}', [MataKuliahController::class, 'show'])->name('matakuliah.show');
+
